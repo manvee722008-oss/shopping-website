@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+<style>
+/* Dark mode styles for ShopEase */
+body.dark-mode {
+    background: #17171f;
+    color: #f2f2f7;
+}
+body.dark-mode .header,
+body.dark-mode .navbar,
+body.dark-mode .section,
+body.dark-mode .section-alt,
+body.dark-mode .footer,
+body.dark-mode .category-card,
+body.dark-mode .product-card {
+    background-color: #22222d;
+    color: #f2f2f7;
+}
+body.dark-mode .hero {
+    background-color: #29243d;
+    color: #f2f2f7;
+}
+body.dark-mode p,
+body.dark-mode .navbar a,
+body.dark-mode .header-links a,
+body.dark-mode .footer a {
+    color: #d0ceda;
+}
+body.dark-mode input {
+    background: #30303d;
+    color: #ffffff;
+    border-color: #555466;
+}
+body.dark-mode .theme-toggle {
+    background: #f2f2f7;
+    color: #22222d;
+}
+.theme-toggle {
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font-weight: 600;
+    background: #20202b;
+    color: white;
+}
+#searchMessage {
+    margin-top: 15px;
+    font-weight: 600;
+}
+</style>
+</head>
+<body>
+<div class="announcement">
+    Free shipping on orders ₹999+ | Get up to 50% OFF on today's deals!
+</div>
+<header class="header">
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+    <form class="search-form" id="globalSearchForm">
+        <input type="search" id="globalSearchInput" placeholder="Search sneakers, headphones, watches...">
+        <button type="submit">Search</button>
+    </form>
+    <div class="header-links">
+        <a href="wishlist.html">Wishlist <span class="badge wishlist-count">0</span></a>
+        <a href="cart.html">Cart <span class="badge cart-count">0</span></a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">🌙 Dark Mode</button>
+    </div>
+</header>
+<nav class="navbar">
+    <a href="index.html" class="active">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html">Products</a>
+    <a href="deals.html">Deals</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<main>
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">NEW SEASON COLLECTION</p>
+        <h1>Style & Tech Made Effortless.</h1>
+        <p>Discover curated fashion, wireless audio, and everyday essentials with free delivery on orders ₹999 and above.</p>
+        <a href="products.html" class="btn">Shop All Products</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="ShopEase Storefront">
+    </div>
+</section>
+<section class="section">
+    <div class="section-heading">
+        <h2>Shop by Category</h2>
+        <a href="categories.html" class="btn-outline">View All Categories</a>
+    </div>
+    <div class="category-grid">
+        <a href="products.html?category=fashion" class="category-card">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
+            <span>Fashion</span>
+        </a>
+        <a href="products.html?category=electronics" class="category-card">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600" alt="Electronics">
+            <span>Electronics</span>
+        </a>
+        <a href="products.html?category=footwear" class="category-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Footwear">
+            <span>Footwear</span>
+        </a>
+        <a href="products.html?category=beauty" class="category-card">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty">
+            <span>Beauty</span>
+        </a>
+    </div>
+</section>
+<section class="section section-alt">
+    <div class="section-heading">
+        <div>
+            <h2>Featured Products</h2>
+            <p>Add directly to your cart or save to your wishlist.</p>
+        </div>
+        <a href="products.html" class="btn-outline">Explore Catalog →</a>
+    </div>
+    <div class="product-grid" id="featuredGrid"></div>
+</section>
+</main>
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>ShopEase</h2>
+            <p>Your favourite online shopping destination for fashion, electronics, footwear, and beauty.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="deals.html">Today's Deals</a>
+        </div>
+        <div>
+            <h3>Account & Bag</h3>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+        <div>
+            <h3>Store Policies</h3>
+            <a href="contact.html">Free Shipping (₹999+)</a>
+            <a href="contact.html">7-Day Easy Returns</a>
+            <a href="contact.html">Secure Payments</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 ShopEase. All Rights Reserved.
+    </div>
+</footer>
+<script src="shop.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    // 1. Display featured products from shop.js
+    const featuredGrid = document.getElementById("featuredGrid");
+
+    if (featuredGrid && typeof renderProductCards === "function" &&
+        typeof PRODUCTS !== "undefined") {
+        renderProductCards(featuredGrid, PRODUCTS.slice(0, 4));
+    }
+
+    // 2. Dark / Light mode toggle
+    const themeToggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("shopEaseTheme");
+
+    function applyTheme(theme) {
+        document.body.classList.toggle("dark-mode", theme === "dark");
+        themeToggle.textContent = theme === "dark" ? "☀️ Light Mode" : "🌙 Dark Mode";
+        themeToggle.setAttribute(
+            "aria-label",
+            theme === "dark" ? "Switch to light mode" : "Switch to dark mode"
+        );
+    }
+
+    applyTheme(savedTheme || "light");
+
+    themeToggle.addEventListener("click", () => {
+        const newTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
+        localStorage.setItem("shopEaseTheme", newTheme);
+        applyTheme(newTheme);
+    });
+
+    // 3. Basic search for the featured product cards
+    const searchForm = document.getElementById("globalSearchForm");
+    const searchInput = document.getElementById("globalSearchInput");
+
+    if (searchForm && searchInput && featuredGrid) {
+        const searchMessage = document.createElement("p");
+        searchMessage.id = "searchMessage";
+        searchMessage.setAttribute("role", "status");
+        featuredGrid.insertAdjacentElement("afterend", searchMessage);
+
+        function filterFeaturedProducts() {
+            const searchText = searchInput.value.trim().toLowerCase();
+            const cards = featuredGrid.children;
+            let visibleCount = 0;
+
+            Array.from(cards).forEach(card => {
+                const matches = card.textContent.toLowerCase().includes(searchText);
+                card.hidden = !matches;
+                if (matches) visibleCount++;
+            });
+
+            searchMessage.textContent =
+                searchText && visibleCount === 0
+                    ? "No matching featured products found."
+                    : "";
+        }
+
+        searchForm.addEventListener("submit", event => {
+            event.preventDefault();
+            filterFeaturedProducts();
+            document.querySelector(".section-alt").scrollIntoView({ behavior: "smooth" });
+        });
+
+        searchInput.addEventListener("input", filterFeaturedProducts);
+    }
+});
+</script>
+</body>
+</html>

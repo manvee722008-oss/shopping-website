@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart | ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="announcement">
+    Free shipping on orders ₹999+ | Get up to 50% OFF on today's deals!
+</div>
+
+<header class="header">
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+
+    <form class="search-form" id="globalSearchForm">
+        <input type="search" id="globalSearchInput" placeholder="Search sneakers, headphones, watches...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="header-links">
+        <a href="wishlist.html">Wishlist <span class="badge wishlist-count">0</span></a>
+        <a href="cart.html" class="active">Cart <span class="badge cart-count">0</span></a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html">Products</a>
+    <a href="deals.html">Deals</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+<div class="page-container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / Shopping Cart</div>
+    <div class="page-title">
+        <h1>My Shopping Cart</h1>
+        <p>Review your items, adjust quantities, or save items to your wishlist.</p>
+    </div>
+
+    <div class="cart-layout">
+        <section class="panel">
+            <div class="panel-header">
+                <h2>Cart Items</h2>
+                <span id="cartItemCountLabel">0 items</span>
+            </div>
+
+            <div id="cartItemsContainer"></div>
+
+            <div id="emptyCartBox" class="empty-state" hidden>
+                <div class="empty-state-icon">🛒</div>
+                <h2>Your cart is empty!</h2>
+                <p>Looks like you haven't added anything to your cart yet.</p>
+                <a href="products.html" class="btn">Start Shopping</a>
+            </div>
+        </section>
+
+        <aside class="panel cart-summary" id="cartSummaryBox">
+            <div class="panel-header">
+                <h2>Order Summary</h2>
+            </div>
+
+            <div class="shipping-notice" id="shippingBanner">
+                Add ₹999 more for FREE delivery!
+            </div>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotalValue">₹0</span>
+            </div>
+            <div class="summary-row">
+                <span>Delivery</span>
+                <span id="deliveryValue">₹0</span>
+            </div>
+            <div class="summary-row summary-total">
+                <strong>Total Amount</strong>
+                <strong id="totalValue">₹0</strong>
+            </div>
+
+            <button type="button" id="checkoutBtn" class="checkout-btn">Proceed to Checkout →</button>
+            <p class="secure-note">🔒 Safe and secure shopping</p>
+        </aside>
+    </div>
+</div>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>ShopEase</h2>
+            <p>Your favourite online shopping destination for fashion, electronics, footwear, and beauty.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="deals.html">Today's Deals</a>
+        </div>
+        <div>
+            <h3>Account & Bag</h3>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+        <div>
+            <h3>Store Policies</h3>
+            <a href="contact.html">Free Shipping (₹999+)</a>
+            <a href="contact.html">7-Day Easy Returns</a>
+            <a href="contact.html">Secure Payments</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 ShopEase. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("cartItemsContainer");
+    const emptyBox = document.getElementById("emptyCartBox");
+    const summaryBox = document.getElementById("cartSummaryBox");
+
+    function updateQty(productId, delta) {
+        let cart = getCart();
+        const item = cart.find(p => p.id === productId);
+        if (!item) return;
+
+        item.quantity += delta;
+        if (item.quantity <= 0) {
+            cart = cart.filter(p => p.id !== productId);
+            showToast(`Removed "${item.name}" from cart`);
+        }
+        saveCart(cart);
+        renderCartPage();
+    }
+
+    function removeItem(productId) {
+        const cart = getCart().filter(p => p.id !== productId);
+        saveCart(cart);
+        showToast("Item removed from cart");
+        renderCartPage();
+    }
+
+    function moveToWishlist(productId) {
+        const cart = getCart();
+        const item = cart.find(p => p.id === productId);
+        if (!item) return;
+
+        const wishlist = getWishlist();
+        if (!wishlist.some(w => w.id === productId)) {
+            wishlist.push({
+                id: item.id,
+                name: item.name,
+                price: item.price,
+                image: item.image
+            });
+            saveWishlist(wishlist);
+        }
+        saveCart(cart.filter(p => p.id !== productId));
+        showToast(`Moved "${item.name}" to wishlist ♥`);
+        renderCartPage();
+    }
+
+    function renderCartPage() {
+        const cart = getCart();
+        container.innerHTML = "";
+
+        const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+        document.getElementById("cartItemCountLabel").textContent = `${totalQty} ${totalQty === 1 ? "item" : "items"}`;
+
+        if (cart.length === 0) {
+            emptyBox.hidden = false;
+            summaryBox.hidden = true;
+            return;
+        }
+
+        emptyBox.hidden = true;
+        summaryBox.hidden = false;
+
+        let subtotal = 0;
+
+        cart.forEach(item => {
+            const lineTotal = item.price * item.quantity;
+            subtotal += lineTotal;
+
+            const row = document.createElement("div");
+            row.className = "cart-item-card";
+            row.innerHTML = `
+                <img src="${item.image}" alt="${item.name}">
+                <div class="cart-item-details">
+                    <div class="cart-item-top">
+                        <div>
+                            <h3>${item.name}</h3>
+                            <p class="cart-item-unit">${formatPrice(item.price)} each</p>
+                        </div>
+                        <strong>${formatPrice(lineTotal)}</strong>
+                    </div>
+                    <div class="cart-item-controls">
+                        <div class="qty-box">
+                            <button type="button" class="btn-minus" aria-label="Decrease quantity">−</button>
+                            <span>${item.quantity}</span>
+                            <button type="button" class="btn-plus" aria-label="Increase quantity">+</button>
+                        </div>
+                        <button type="button" class="text-action move-wish">Move to Wishlist</button>
+                        <button type="button" class="text-action remove">Remove</button>
+                    </div>
+                </div>
+            `;
+
+            row.querySelector(".btn-minus").addEventListener("click", () => updateQty(item.id, -1));
+            row.querySelector(".btn-plus").addEventListener("click", () => updateQty(item.id, 1));
+            row.querySelector(".move-wish").addEventListener("click", () => moveToWishlist(item.id));
+            row.querySelector(".remove").addEventListener("click", () => removeItem(item.id));
+
+            container.appendChild(row);
+        });
+
+        const delivery = subtotal >= 999 ? 0 : 50;
+        const banner = document.getElementById("shippingBanner");
+        banner.textContent = delivery === 0
+            ? "🎉 You unlocked FREE delivery!"
+            : `Add ${formatPrice(999 - subtotal)} more for FREE delivery!`;
+
+        document.getElementById("subtotalValue").textContent = formatPrice(subtotal);
+        document.getElementById("deliveryValue").textContent = delivery === 0 ? "FREE" : formatPrice(delivery);
+        document.getElementById("totalValue").textContent = formatPrice(subtotal + delivery);
+    }
+
+    document.getElementById("checkoutBtn").addEventListener("click", () => {
+        const cart = getCart();
+        if (cart.length === 0) return;
+        const total = document.getElementById("totalValue").textContent;
+        saveCart([]);
+        renderCartPage();
+        showToast(`Order placed successfully! Total paid: ${total}`);
+    });
+
+    renderCartPage();
+    window.addEventListener("storage", renderCartPage);
+});
+</script>
+</body>
+</html>

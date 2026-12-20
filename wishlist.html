@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist | ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="announcement">
+    Free shipping on orders ₹999+ | Get up to 50% OFF on today's deals!
+</div>
+
+<header class="header">
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+
+    <form class="search-form" id="globalSearchForm">
+        <input type="search" id="globalSearchInput" placeholder="Search sneakers, headphones, watches...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="header-links">
+        <a href="wishlist.html" class="active">Wishlist <span class="badge wishlist-count">0</span></a>
+        <a href="cart.html">Cart <span class="badge cart-count">0</span></a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html">Products</a>
+    <a href="deals.html">Deals</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+<div class="page-container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / My Wishlist</div>
+    <div class="page-title">
+        <h1>My Wishlist ♥</h1>
+        <p>Items you've saved for later. Move them to your cart anytime.</p>
+    </div>
+
+    <section class="panel">
+        <div class="panel-header">
+            <h2>Saved Items</h2>
+            <span id="wishCountLabel">0 items</span>
+        </div>
+
+        <div id="wishlistContainer"></div>
+
+        <div id="emptyWishlistBox" class="empty-state" hidden>
+            <div class="empty-state-icon">🤍</div>
+            <h2>Your wishlist is empty!</h2>
+            <p>Click the heart icon on any product to save it here.</p>
+            <a href="products.html" class="btn">Browse Products</a>
+        </div>
+    </section>
+</div>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>ShopEase</h2>
+            <p>Your favourite online shopping destination for fashion, electronics, footwear, and beauty.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="deals.html">Today's Deals</a>
+        </div>
+        <div>
+            <h3>Account & Bag</h3>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+        <div>
+            <h3>Store Policies</h3>
+            <a href="contact.html">Free Shipping (₹999+)</a>
+            <a href="contact.html">7-Day Easy Returns</a>
+            <a href="contact.html">Secure Payments</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 ShopEase. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const container = document.getElementById("wishlistContainer");
+    const emptyBox = document.getElementById("emptyWishlistBox");
+
+    function moveToCart(productId) {
+        addToCart(productId);
+        const updated = getWishlist().filter(item => item.id !== productId);
+        saveWishlist(updated);
+        renderWishlistPage();
+    }
+
+    function removeFromWishlist(productId) {
+        const updated = getWishlist().filter(item => item.id !== productId);
+        saveWishlist(updated);
+        showToast("Removed from wishlist");
+        renderWishlistPage();
+    }
+
+    function renderWishlistPage() {
+        const wishlist = getWishlist();
+        container.innerHTML = "";
+        document.getElementById("wishCountLabel").textContent = `${wishlist.length} ${wishlist.length === 1 ? "item" : "items"}`;
+
+        if (wishlist.length === 0) {
+            emptyBox.hidden = false;
+            return;
+        }
+
+        emptyBox.hidden = true;
+
+        wishlist.forEach(item => {
+            const row = document.createElement("div");
+            row.className = "cart-item-card";
+            row.innerHTML = `
+                <img src="${item.image}" alt="${item.name}">
+                <div class="cart-item-details">
+                    <div class="cart-item-top">
+                        <div>
+                            <h3>${item.name}</h3>
+                            <p class="cart-item-unit">${formatPrice(item.price)}</p>
+                        </div>
+                    </div>
+                    <div class="cart-item-controls">
+                        <button type="button" class="btn move-cart-btn">Move to Cart</button>
+                        <button type="button" class="text-action remove">Remove</button>
+                    </div>
+                </div>
+            `;
+
+            row.querySelector(".move-cart-btn").addEventListener("click", () => moveToCart(item.id));
+            row.querySelector(".remove").addEventListener("click", () => removeFromWishlist(item.id));
+            container.appendChild(row);
+        });
+    }
+
+    renderWishlistPage();
+    window.addEventListener("storage", renderWishlistPage);
+});
+</script>
+</body>
+</html>

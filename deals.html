@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Best Deals | ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="announcement">
+    Free shipping on orders ₹999+ | Get up to 50% OFF on today's deals!
+</div>
+
+<header class="header">
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+
+    <form class="search-form" id="globalSearchForm">
+        <input type="search" id="globalSearchInput" placeholder="Search sneakers, headphones, watches...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="header-links">
+        <a href="wishlist.html">Wishlist <span class="badge wishlist-count">0</span></a>
+        <a href="cart.html">Cart <span class="badge cart-count">0</span></a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html">Products</a>
+    <a href="deals.html" class="active">Deals</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+<section class="deals-banner">
+    <p class="deal-tag">LIMITED TIME OFFERS</p>
+    <h1>Big Shopping Deals!</h1>
+    <p>Enjoy exclusive discounts across fashion, electronics, footwear, and beauty.</p>
+    <h2>UP TO 50% OFF</h2>
+    <a href="#bestDeals" class="btn">Explore Deals</a>
+</section>
+
+<div class="page-container" id="bestDeals">
+    <div class="section-heading">
+        <div>
+            <h2>Today's Best Deals</h2>
+            <p>All deals sync directly with your Cart and Wishlist.</p>
+        </div>
+        <div class="sort-group">
+            <label for="dealSort">Sort:</label>
+            <select id="dealSort">
+                <option value="discount">Biggest Discount</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="controls-bar">
+        <div class="filter-group" id="dealFilters">
+            <button type="button" class="filter-btn active" data-category="all">All Deals</button>
+            <button type="button" class="filter-btn" data-category="fashion">Fashion</button>
+            <button type="button" class="filter-btn" data-category="electronics">Electronics</button>
+            <button type="button" class="filter-btn" data-category="footwear">Footwear</button>
+            <button type="button" class="filter-btn" data-category="beauty">Beauty</button>
+        </div>
+    </div>
+
+    <div class="product-grid" id="dealsGrid"></div>
+</div>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>ShopEase</h2>
+            <p>Your favourite online shopping destination for fashion, electronics, footwear, and beauty.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="deals.html">Today's Deals</a>
+        </div>
+        <div>
+            <h3>Account & Bag</h3>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+        <div>
+            <h3>Store Policies</h3>
+            <a href="contact.html">Free Shipping (₹999+)</a>
+            <a href="contact.html">7-Day Easy Returns</a>
+            <a href="contact.html">Secure Payments</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 ShopEase. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    let activeCat = "all";
+    const deals = PRODUCTS.filter(p => p.isDeal);
+    const grid = document.getElementById("dealsGrid");
+    const sortSel = document.getElementById("dealSort");
+
+    function renderDeals() {
+        let list = deals.filter(p => activeCat === "all" || p.category === activeCat);
+        if (sortSel.value === "discount") list.sort((a, b) => b.discount - a.discount);
+        if (sortSel.value === "low") list.sort((a, b) => a.price - b.price);
+        if (sortSel.value === "high") list.sort((a, b) => b.price - a.price);
+        renderProductCards(grid, list);
+    }
+
+    document.querySelectorAll("#dealFilters .filter-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+            document.querySelectorAll("#dealFilters .filter-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            activeCat = btn.dataset.category;
+            renderDeals();
+        });
+    });
+
+    sortSel.addEventListener("change", renderDeals);
+    renderDeals();
+});
+</script>
+</body>
+</html>

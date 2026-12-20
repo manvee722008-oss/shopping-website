@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products | ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="announcement">
+    Free shipping on orders ₹999+ | Get up to 50% OFF on today's deals!
+</div>
+
+<header class="header">
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+
+    <form class="search-form" id="globalSearchForm">
+        <input type="search" id="globalSearchInput" placeholder="Search sneakers, headphones, watches...">
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="header-links">
+        <a href="wishlist.html">Wishlist <span class="badge wishlist-count">0</span></a>
+        <a href="cart.html">Cart <span class="badge cart-count">0</span></a>
+    </div>
+</header>
+
+<nav class="navbar">
+    <a href="index.html">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html" class="active">Products</a>
+    <a href="deals.html">Deals</a>
+    <a href="contact.html">Contact</a>
+</nav>
+
+<main>
+
+<div class="page-container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / All Products</div>
+    <div class="page-title">
+        <h1>All Products</h1>
+        <p>Browse our complete catalog, filter by category, or search by name.</p>
+    </div>
+
+    <div class="controls-bar">
+        <div class="filter-group" id="categoryFilters">
+            <button type="button" class="filter-btn active" data-category="all">All</button>
+            <button type="button" class="filter-btn" data-category="fashion">Fashion</button>
+            <button type="button" class="filter-btn" data-category="electronics">Electronics</button>
+            <button type="button" class="filter-btn" data-category="footwear">Footwear</button>
+            <button type="button" class="filter-btn" data-category="beauty">Beauty</button>
+        </div>
+
+        <div class="sort-group">
+            <label for="sortSelect">Sort by:</label>
+            <select id="sortSelect">
+                <option value="featured">Featured</option>
+                <option value="low">Price: Low to High</option>
+                <option value="high">Price: High to Low</option>
+                <option value="discount">Biggest Discount</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="product-grid" id="productsGrid"></div>
+
+    <div id="noProducts" class="empty-state" hidden>
+        <div class="empty-state-icon">🔍</div>
+        <h2>No matching products found</h2>
+        <p>Try clearing your search or selecting a different category.</p>
+        <button type="button" class="btn" id="resetFiltersBtn">Reset Filters</button>
+    </div>
+</div>
+
+</main>
+
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>ShopEase</h2>
+            <p>Your favourite online shopping destination for fashion, electronics, footwear, and beauty.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="deals.html">Today's Deals</a>
+        </div>
+        <div>
+            <h3>Account & Bag</h3>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+        <div>
+            <h3>Store Policies</h3>
+            <a href="contact.html">Free Shipping (₹999+)</a>
+            <a href="contact.html">7-Day Easy Returns</a>
+            <a href="contact.html">Secure Payments</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 ShopEase. All Rights Reserved.
+    </div>
+</footer>
+
+<script src="shop.js"></script>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const params = new URLSearchParams(window.location.search);
+    let activeCategory = params.get("category") || "all";
+    let searchQuery = (params.get("q") || "").toLowerCase();
+
+    const searchInput = document.getElementById("globalSearchInput");
+    if (searchInput && searchQuery) searchInput.value = searchQuery;
+
+    const filterBtns = document.querySelectorAll("#categoryFilters .filter-btn");
+    const sortSelect = document.getElementById("sortSelect");
+    const grid = document.getElementById("productsGrid");
+    const emptyBox = document.getElementById("noProducts");
+
+    function syncActiveBtn() {
+        filterBtns.forEach(b => b.classList.toggle("active", b.dataset.category === activeCategory));
+    }
+
+    function applyFilters() {
+        let filtered = PRODUCTS.filter(p => {
+            const catMatch = activeCategory === "all" || p.category === activeCategory;
+            const qMatch = !searchQuery || p.name.toLowerCase().includes(searchQuery) || p.category.toLowerCase().includes(searchQuery);
+            return catMatch && qMatch;
+        });
+
+        const sortVal = sortSelect.value;
+        if (sortVal === "low") filtered.sort((a, b) => a.price - b.price);
+        if (sortVal === "high") filtered.sort((a, b) => b.price - a.price);
+        if (sortVal === "discount") filtered.sort((a, b) => b.discount - a.discount);
+
+        if (filtered.length === 0) {
+            grid.innerHTML = "";
+            emptyBox.hidden = false;
+        } else {
+            emptyBox.hidden = true;
+            renderProductCards(grid, filtered);
+        }
+    }
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+            activeCategory = btn.dataset.category;
+            syncActiveBtn();
+            applyFilters();
+        });
+    });
+
+    sortSelect.addEventListener("change", applyFilters);
+
+    if (searchInput) {
+        searchInput.addEventListener("input", () => {
+            searchQuery = searchInput.value.trim().toLowerCase();
+            applyFilters();
+        });
+    }
+
+    document.getElementById("resetFiltersBtn").addEventListener("click", () => {
+        activeCategory = "all";
+        searchQuery = "";
+        if (searchInput) searchInput.value = "";
+        sortSelect.value = "featured";
+        syncActiveBtn();
+        applyFilters();
+    });
+
+    syncActiveBtn();
+    applyFilters();
+});
+</script>
+</body>
+</html>

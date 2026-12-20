@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | ShopEase</title>
+    <link rel="stylesheet" href="styles.css">
+<style>
+/* ShopEase theme toggle */
+:root {
+    color-scheme: light;
+    --page-bg: #ffffff;
+    --surface-bg: #ffffff;
+    --alt-bg: #f7f6fb;
+    --main-text: #20202b;
+    --muted-text: #666675;
+    --line-color: #eae8f0;
+}
+html[data-theme="dark"] {
+    color-scheme: dark;
+    --page-bg: #17171f;
+    --surface-bg: #22222d;
+    --alt-bg: #1d1d28;
+    --main-text: #f2f2f7;
+    --muted-text: #c5c3d0;
+    --line-color: #414151;
+}
+body {
+    background: var(--page-bg) !important;
+    color: var(--main-text);
+    transition: background-color .25s ease, color .25s ease;
+}
+html[data-theme="dark"] .header,
+html[data-theme="dark"] .navbar,
+html[data-theme="dark"] .section,
+html[data-theme="dark"] .category-card,
+html[data-theme="dark"] .product-card,
+html[data-theme="dark"] .footer {
+    background-color: var(--surface-bg) !important;
+    color: var(--main-text) !important;
+}
+html[data-theme="dark"] .section-alt,
+html[data-theme="dark"] .announcement {
+    background-color: var(--alt-bg) !important;
+    color: var(--main-text) !important;
+}
+html[data-theme="dark"] .hero {
+    background-color: #29243d !important;
+    color: #f2f2f7 !important;
+}
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] p,
+html[data-theme="dark"] .navbar a,
+html[data-theme="dark"] .header-links a,
+html[data-theme="dark"] .footer a,
+html[data-theme="dark"] .category-card span,
+html[data-theme="dark"] .product-card {
+    color: var(--main-text);
+}
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+    background: #30303d !important;
+    color: #ffffff !important;
+    border-color: #555466 !important;
+}
+html[data-theme="dark"] .search-form input::placeholder {
+    color: #c5c3d0;
+}
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 0;
+    border-radius: 8px;
+    padding: 10px 14px;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 600;
+    background: #20202b;
+    color: #ffffff;
+    white-space: nowrap;
+}
+.theme-toggle:hover { opacity: .88; }
+html[data-theme="dark"] .theme-toggle {
+    background: #f2f2f7;
+    color: #22222d;
+}
+#searchMessage { margin-top: 15px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="announcement">
+    Free shipping on orders ₹999+ | Get up to 50% OFF on today's deals!
+</div>
+<header class="header">
+    <a href="index.html" class="logo">Shop<span>Ease</span></a>
+    <form class="search-form" id="globalSearchForm">
+        <input type="search" id="globalSearchInput" placeholder="Search sneakers, headphones, watches...">
+        <button type="submit">Search</button>
+    </form>
+    <div class="header-links">
+        <a href="wishlist.html">Wishlist <span class="badge wishlist-count">0</span></a>
+        <a href="cart.html">Cart <span class="badge cart-count">0</span></a>
+        <button type="button" id="themeToggle" class="theme-toggle" aria-label="Switch to dark mode">🌙 Dark Mode</button>
+    </div>
+</header>
+<nav class="navbar">
+    <a href="index.html" class="active">Home</a>
+    <a href="categories.html">Categories</a>
+    <a href="products.html">Products</a>
+    <a href="deals.html">Deals</a>
+    <a href="contact.html">Contact</a>
+</nav>
+<main>
+<section class="hero">
+    <div class="hero-content">
+        <p class="eyebrow">NEW SEASON COLLECTION</p>
+        <h1>Style & Tech Made Effortless.</h1>
+        <p>Discover curated fashion, wireless audio, and everyday essentials with free delivery on orders ₹999 and above.</p>
+        <a href="products.html" class="btn">Shop All Products</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?w=900" alt="ShopEase Storefront">
+    </div>
+</section>
+<section class="section">
+    <div class="section-heading">
+        <h2>Shop by Category</h2>
+        <a href="categories.html" class="btn-outline">View All Categories</a>
+    </div>
+    <div class="category-grid">
+        <a href="products.html?category=fashion" class="category-card">
+            <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=600" alt="Fashion">
+            <span>Fashion</span>
+        </a>
+        <a href="products.html?category=electronics" class="category-card">
+            <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=600" alt="Electronics">
+            <span>Electronics</span>
+        </a>
+        <a href="products.html?category=footwear" class="category-card">
+            <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600" alt="Footwear">
+            <span>Footwear</span>
+        </a>
+        <a href="products.html?category=beauty" class="category-card">
+            <img src="https://images.unsplash.com/photo-1596462502278-27bfdc403348?w=600" alt="Beauty">
+            <span>Beauty</span>
+        </a>
+    </div>
+</section>
+<section class="section section-alt">
+    <div class="section-heading">
+        <div>
+            <h2>Featured Products</h2>
+            <p>Add directly to your cart or save to your wishlist.</p>
+        </div>
+        <a href="products.html" class="btn-outline">Explore Catalog →</a>
+    </div>
+    <div class="product-grid" id="featuredGrid"></div>
+</section>
+</main>
+<footer class="footer">
+    <div class="footer-grid">
+        <div>
+            <h2>ShopEase</h2>
+            <p>Your favourite online shopping destination for fashion, electronics, footwear, and beauty.</p>
+        </div>
+        <div>
+            <h3>Quick Links</h3>
+            <a href="index.html">Home</a>
+            <a href="products.html">All Products</a>
+            <a href="categories.html">Categories</a>
+            <a href="deals.html">Today's Deals</a>
+        </div>
+        <div>
+            <h3>Account & Bag</h3>
+            <a href="cart.html">Shopping Cart</a>
+            <a href="wishlist.html">My Wishlist</a>
+            <a href="contact.html">Customer Support</a>
+        </div>
+        <div>
+            <h3>Store Policies</h3>
+            <a href="contact.html">Free Shipping (₹999+)</a>
+            <a href="contact.html">7-Day Easy Returns</a>
+            <a href="contact.html">Secure Payments</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        © 2026 ShopEase. All Rights Reserved.
+    </div>
+</footer>
+<script src="shop.js"></script>
+<script>
+(function () {
+    const themeButton = document.getElementById("themeToggle");
+    const root = document.documentElement;
+
+    // Apply saved theme immediately and keep the button in sync.
+    let savedTheme = "light";
+    try {
+        savedTheme = localStorage.getItem("shopEaseTheme") || "light";
+    } catch (error) {
+        // The toggle still works for this page if storage is unavailable.
+    }
+
+    function setTheme(theme) {
+        const dark = theme === "dark";
+        root.setAttribute("data-theme", dark ? "dark" : "light");
+        if (themeButton) {
+            themeButton.textContent = dark ? "☀️ Light Mode" : "🌙 Dark Mode";
+            themeButton.setAttribute("aria-label",
+                dark ? "Switch to light mode" : "Switch to dark mode");
+            themeButton.setAttribute("aria-pressed", String(dark));
+        }
+        try {
+            localStorage.setItem("shopEaseTheme", dark ? "dark" : "light");
+        } catch (error) {
+            // Ignore storage restrictions; theme switching still works.
+        }
+    }
+
+    setTheme(savedTheme);
+
+    if (themeButton) {
+        themeButton.addEventListener("click", function () {
+            const currentTheme = root.getAttribute("data-theme");
+            setTheme(currentTheme === "dark" ? "light" : "dark");
+        });
+    }
+
+    // Basic featured product rendering and search.
+    const featuredGrid = document.getElementById("featuredGrid");
+    if (featuredGrid && typeof renderProductCards === "function" &&
+        typeof PRODUCTS !== "undefined") {
+        renderProductCards(featuredGrid, PRODUCTS.slice(0, 4));
+    }
+
+    const searchForm = document.getElementById("globalSearchForm");
+    const searchInput = document.getElementById("globalSearchInput");
+    if (searchForm && searchInput && featuredGrid) {
+        let message = document.getElementById("searchMessage");
+        if (!message) {
+            message = document.createElement("p");
+            message.id = "searchMessage";
+            message.setAttribute("role", "status");
+            featuredGrid.insertAdjacentElement("afterend", message);
+        }
+
+        function filterProducts() {
+            const term = searchInput.value.trim().toLowerCase();
+            let count = 0;
+            Array.from(featuredGrid.children).forEach(function (card) {
+                const match = card.textContent.toLowerCase().includes(term);
+                card.hidden = !match;
+                if (match) count++;
+            });
+            message.textContent = term && count === 0
+                ? "No matching featured products found."
+                : "";
+        }
+
+        searchForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+            filterProducts();
+            const section = document.querySelector(".section-alt");
+            if (section) section.scrollIntoView({ behavior: "smooth" });
+        });
+        searchInput.addEventListener("input", filterProducts);
+    }
+})();
+</script>
+</body>
+</html>
